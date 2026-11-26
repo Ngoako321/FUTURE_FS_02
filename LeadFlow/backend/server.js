@@ -108,6 +108,103 @@ app.post("/api/leads", authenticateToken , (req, res) => {
     );
 });
 
+
+// ------- Get Single Lead --------
+
+app.get("/api/leads/:id", authenticateToken, (req, res) => {
+
+    const { id } = req.params;
+
+    const sql = "SELECT * FROM leads WHERE id = ?";
+
+    db.query(sql, [id], (err, results) => {
+
+        if (err) {
+            console.error("Error fetching lead:", err);
+
+            return res.status(500).json({
+                message: "Could not fetch lead."
+            });
+        }
+
+        if (results.length === 0) {
+            return res.status(404).json({
+                message: "Lead not found."
+            });
+        }
+
+        res.json(results[0]);
+
+    });
+
+});
+
+
+
+// ------- Update Lead --------
+
+app.put("/api/leads/:id", authenticateToken, (req, res) => {
+
+    const { id } = req.params;
+
+    const { company, email, phone, source, status, notes } = req.body;
+
+    if (!company || !email || !source || !status) {
+        return res.status(400).json({
+            message: "Please fill in all required fields."
+        });
+    }
+
+    const sql = `
+        UPDATE leads
+        SET company = ?, email = ?, phone = ?, source = ?, status = ?, notes = ?
+        WHERE id = ?
+    `;
+
+    db.query(
+        sql,
+        [company, email, phone, source, status, notes, id],
+        (err) => {
+
+            if (err) {
+                console.error("Error updating lead:", err);
+
+                return res.status(500).json({
+                    message: "Could not update lead."
+                });
+            }
+
+            db.query(
+                "SELECT * FROM leads WHERE id = ?",
+                [id],
+                (selectErr, results) => {
+
+                    if (selectErr) {
+                        return res.status(500).json({
+                            message: "Could not retrieve updated lead."
+                        });
+                    }
+
+                    if (results.length === 0) {
+                        return res.status(404).json({
+                            message: "Lead not found."
+                        });
+                    }
+
+                    res.json({
+                        message: "Lead updated successfully!",
+                        lead: results[0]
+                    });
+
+                }
+            );
+
+        }
+    );
+
+});
+
+
 // ------- Delete Lead --------
 
 app.delete("/api/leads/:id", authenticateToken, (req, res) => {

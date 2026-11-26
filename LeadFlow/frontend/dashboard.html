@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LeadFlow CRM | Client Lead Management System</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,7 +19,7 @@
 </head>
 
 <body>
-
+    
     <div class="dashboard">
 
         <!---------------Sidebar----------------->
@@ -49,7 +49,7 @@
                 <div>
                     <h1>Dashboard</h1>
 
-                    <p>Welcome back, Admin!</p>
+                    <p id="welcomeMessage">Welcome back, Admin!</p>
 
                 </div>
 
@@ -95,24 +95,26 @@
 
                 <div class="chart-card">
                     <h2>Leads Per Month</h2>
-                    <canvas id="monthlyChart"></canvas>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="chart-card">
+                    <h2>Lead Status</h2>
+                    <div class="chart-container">
+                        <canvas id="statusChart"></canvas>
+                    </div>
                 </div>
 
                 <div class="chart-card">
-                    <h2>Lead Status</h2>
-                    <canvas id="statusChart"></canvas>
-                </div>
-
-            </section>
-
-            <section class="charts">
-
-                <div class="chart-card full-width">
                     <h2>Lead Sources</h2>
-                    <canvas id="sourceChart"></canvas>
+                    <div class="chart-container">
+                        <canvas id="sourceChart"></canvas>
+                    </div>
                 </div>
-
             </section>
+
 
             <!-----Recent Leads------>
 
@@ -139,10 +141,24 @@
         </main>
     </div>
 
+    <footer>
+        <div class="footer-content">
+            <h3>LeadFlow CRM</h3>
+            <p>Helping businesses capture, manage and convert leads.</p>
+
+            <div class="socials">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+            </div>
+            <p>&copy; 2026 LeadFlow CRM. All Rights Reserved. </p>
+        </div>
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="config.js"></script>
-    <script src="dashboard.js"></script>
-    <script src="auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
 </body>
 </html>
