@@ -12,17 +12,19 @@ const app = express();
 const authenticateToken = require("./middleware");
 
 
-//Middleware
+//middleware
 app.use(cors());
 app.use(express.json());
 
-// Database Connection
+// database Connection
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
-    database: process.env.DB_NAME
+    database: process.env.DB_NAME,
+    ssl: process.env.DB_SSL === "true" ? {} : undefined
 });
 
 db.connect(err => {
